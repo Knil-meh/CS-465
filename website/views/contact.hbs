@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>{{title}} - Travlr Getaways</title>
+	<link rel="stylesheet" href="/css/style.css" type="text/css">
+</head>
+<body>
+	<div id="background">
+		<div id="page">
+			{{> header currentPage=currentPage}}
+			<div id="contents">
+				<div class="box">
+					<div>
+						<div id="contact" class="body">
+							<h1>Contact</h1>
+							<form action="/contact" method="post">
+								<table>
+									<tbody>
+										<tr>
+											<td><label for="name">Name</label></td>
+											<td><input type="text" id="name" name="name"></td>
+										</tr>
+										<tr>
+											<td><label for="email">Email</label></td>
+											<td><input type="text" id="email" name="email"></td>
+										</tr>
+										<tr>
+											<td><label for="subject">Subject</label></td>
+											<td><input type="text" id="subject" name="subject"></td>
+										</tr>
+										<tr>
+											<td class="message"><label for="message">Message</label></td>
+											<td><textarea id="message" name="message" cols="30" rows="10"></textarea></td>
+										</tr>
+									</tbody>
+								</table>
+								<span><input type="submit" class="send" value="Send message"> <input type="reset" class="send" value="Clear"></span>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		{{> footer currentPage=currentPage}}
+	</div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<!-- Website template by freewebsitetemplates.com -->
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>{{title}} - Travlr Getaways</title>
+	<link rel="stylesheet" href="/css/style.css" type="text/css">
+</head>
+<body>
+	<div id="background">
+		<div id="page">
+			{{> header currentPage=currentPage}}
+			<div id="contents">
+				{{{body}}}
+			</div>
+		</div>
+		{{> footer currentPage=currentPage}}
+	</div>
+</body>
+</html>
