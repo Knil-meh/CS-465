@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>{{title}} - Travlr Getaways</title>
+	<link rel="stylesheet" href="/css/style.css" type="text/css">
+</head>
+<body>
+	<div id="background">
+		<div id="page">
+			{{> header currentPage=currentPage}}
+			<div id="contents">
+				<div class="box">
+					<div>
+						<div class="body">
+							<h1>Travel Packages</h1>
+							{{#if trips}}
+								<ul id="sites">
+									{{#each trips}}
+									<li>
+										<a href="/travel"><img src="/{{this.image}}" alt="{{this.name}}"></a>
+										<h2><a href="/travel">{{this.name}}</a></h2>
+										<p><strong>Code: {{this.code}}</strong> | <strong>Length: {{this.length}}</strong> | <strong>Price: {{this.perPerson}} per person</strong></p>
+										<p><strong>Resort:</strong> {{this.resort}}</p>
+										<p><strong>Start Date:</strong> {{formatDate this.start}}</p>
+										<p>{{this.description}}</p>
+									</li>
+									{{/each}}
+								</ul>
+							{{else}}
+								<p>No travel packages available at this time. Please check back later.</p>
+							{{/if}}
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		{{> footer currentPage=currentPage}}
+	</div>
+</body>
+</html>
