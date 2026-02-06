@@ -1,8 +1,8 @@
 // routes/index.js
 const express = require("express");
 const router = express.Router();
-const fs = require("fs");
-const path = require("path");
+// const fs = require("fs");
+// const path = require("path");
 const Trip = require("../models/Trip");
 
 // home page
@@ -20,11 +20,37 @@ router.get("/", async (req, res) => {
 });
 
 // travel page
-router.get("/travel", (req, res) => {
+router.get("/travel", async (req, res) => {
+  const tripsEndpoint = "http://localhost:3000/api/trips";
+  const options = {
+    method: "GET",
+    headers: {
+      "Accept": "application/json"
+    }
+  };
+
   try {
-    const trips = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/trips.json'), 'utf8'));
-    res.render("travel", { 
-      trips, 
+    const response = await fetch(tripsEndpoint, options);
+    const json = await response.json();
+
+    // Check if response is not an array
+    if (!Array.isArray(json)) {
+      return res.status(500).render("error", { 
+        error: "Invalid data format received from API" 
+      });
+    }
+
+    // Check if array is empty
+    if (json.length === 0) {
+      return res.render("travel", {
+        trips: [],
+        title: "Travel Packages",
+        currentPage: "travel"
+      });
+    }
+
+    res.render("travel", {
+      trips: json,
       title: "Travel Packages",
       currentPage: "travel"
     });

@@ -23,3 +23,16 @@ exports.getTripById = async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 };
+
+// get trip by tripCode
+exports.getTripByCode = async (req, res) => {
+  try {
+    const trip = await Trip.findOne({ code: req.params.tripCode });
+    if (!trip) {
+      return res.status(404).json({ error: "Trip not found" });
+    }
+    res.json(trip);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};

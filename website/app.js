@@ -38,6 +38,10 @@ hbs.registerHelper("formatDate", function(date) {
 // Serve static files from the public directory
 app.use(express.static(path.join(__dirname, "public")));
 
+// API Routes
+const apiRoutes = require("./routes/api");
+app.use("/api", apiRoutes);
+
 // Routes
 const indexRoutes = require("./routes/index");
 app.use("/", indexRoutes);
