@@ -1,0 +1,32 @@
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-12">
+      <h2>Trip List</h2>
+      <button class="btn btn-primary mb-3" (click)="addTrip()">Add Trip</button>
+      <p *ngIf="message && trips.length === 0" class="alert alert-info">{{ message }}</p>
+      
+      <div *ngIf="trips.length === 0 && !message" class="alert alert-warning">No trips found. Click "Add Trip" to create one!</div>
+      
+      <div class="row" *ngIf="trips.length > 0">
+        <div class="col-md-4 mb-3" *ngFor="let trip of trips">
+          <div class="card">
+            <img [src]="trip.image" class="card-img-top" [alt]="trip.name" style="height: 200px; object-fit: cover;">
+            <div class="card-body">
+              <h5 class="card-title">{{ trip.name }}</h5>
+              <p class="card-text">
+                <strong>Code:</strong> {{ trip.code }}<br>
+                <strong>Length:</strong> {{ trip.length }}<br>
+                <strong>Resort:</strong> {{ trip.resort }}<br>
+                <strong>Price:</strong> {{ trip.perPerson }}<br>
+                <strong>Start:</strong> {{ trip.start | date:'short' }}
+              </p>
+              <p class="card-text">{{ trip.description }}</p>
+              <button class="btn btn-sm btn-warning" (click)="editTrip(trip.code)">Edit</button>
+              <button class="btn btn-sm btn-danger ms-2" (click)="deleteTrip(trip.code)">Delete</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

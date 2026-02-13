@@ -36,3 +36,44 @@ exports.getTripByCode = async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 };
+
+// add a new trip
+exports.addTrip = async (req, res) => {
+  try {
+    const trip = new Trip(req.body);
+    await trip.save();
+    res.status(201).json(trip);
+  } catch (error) {
+    res.status(400).json({ error: error.message });
+  }
+};
+
+// update a trip by tripCode
+exports.updateTrip = async (req, res) => {
+  try {
+    const trip = await Trip.findOneAndUpdate(
+      { code: req.params.tripCode },
+      req.body,
+      { new: true, runValidators: true }
+    );
+    if (!trip) {
+      return res.status(404).json({ error: "Trip not found" });
+    }
+    res.json(trip);
+  } catch (error) {
+    res.status(400).json({ error: error.message });
+  }
+};
+
+// delete a trip by tripCode
+exports.deleteTrip = async (req, res) => {
+  try {
+    const trip = await Trip.findOneAndDelete({ code: req.params.tripCode });
+    if (!trip) {
+      return res.status(404).json({ error: "Trip not found" });
+    }
+    res.json({ message: "Trip deleted successfully" });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};

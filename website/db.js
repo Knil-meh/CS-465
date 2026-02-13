@@ -8,7 +8,11 @@ const dbURI = `mongodb://${host}/travlr`;
 // timeout is in milliseconds.
 const connect = () => {
   setTimeout(() => {
-    mongoose.connect(dbURI, {});
+    mongoose.connect(dbURI, {
+      serverSelectionTimeoutMS: 5000 // Timeout after 5s instead of 30s
+    }).catch(err => {
+      console.error('MongoDB connection error:', err);
+    });
   }, 1000);
 };
 
